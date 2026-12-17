@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRT Day 6 · Probability &amp; Puzzles · IMS Jaipur</title>
+<style>
+:root{--navy:#0B1F3A;--teal:#00A3AD;--amber:#F5A623;--ink:#14243A;--muted:#5B6B7B;--tint:#EEF4F7;--line:#D5E0E7;--ok:#13875B;--okbg:#E3F5EC;--bad:#C2413A;--badbg:#FBE9E7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;color:var(--ink);background:#F7FAFB;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:28px 20px 0}
+.wrap{max-width:860px;margin:0 auto}
+.kicker{color:var(--amber);font-weight:700;letter-spacing:.14em;font-size:13px}
+h1{margin:6px 0 4px;font-size:30px}
+.sub{color:#B8C7D6;font-size:15px;margin:0 0 20px}
+.who{color:#C9D6DF;font-size:14px;margin:-8px 0 16px}
+.who a{color:var(--amber);cursor:pointer;text-decoration:underline}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;border:0;background:rgba(255,255,255,.08);color:#C9D6DF;padding:14px 10px;font-size:16px;font-weight:700;border-radius:10px 10px 0 0;cursor:pointer}
+.tab small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.tab.on{background:#F7FAFB;color:var(--navy)}
+main{padding:20px}
+.hide{display:none!important}
+/* registration */
+.reg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin:4px 0 30px}
+.reg h2{margin:0 0 4px;color:var(--navy);font-size:22px}
+.reg p.lead{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.f label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.f label i{color:var(--bad);font-style:normal}
+.f input,.f select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:15.5px;font-family:inherit;background:#fff;color:var(--ink)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--teal)}
+.f.err input,.f.err select{border-color:var(--bad)}
+.f .msg{font-size:12.5px;color:var(--bad);min-height:16px;margin-top:3px}
+.go{margin-top:18px;width:100%;border:0;background:var(--teal);color:#fff;font-size:17px;font-weight:700;padding:14px;border-radius:10px;cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+/* exercise */
+.bar{position:sticky;top:0;z-index:5;background:#F7FAFB;padding:12px 0;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.score{font-size:15px}
+.score b{font-size:22px;color:var(--navy)}
+.prog{flex:1;min-width:120px;height:8px;background:var(--tint);border-radius:5px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:14px;cursor:pointer;color:var(--muted);font-family:inherit}
+.btn.send{background:var(--amber);border-color:var(--amber);color:var(--navy);font-weight:700}
+.sent{font-size:13px;color:var(--ok);font-weight:700}
+.intro{background:var(--tint);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--muted);margin-bottom:18px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;margin-bottom:14px}
+.qh{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
+.n{color:var(--teal);font-weight:800;font-size:17px;min-width:30px}
+.chip{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--tint);border-radius:20px;padding:2px 9px;margin-left:auto;white-space:nowrap}
+.qt{font-size:16.5px;margin:0 0 12px 40px;white-space:pre-line}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:40px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.qt,.opts,.sol{margin-left:0}}
+.opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:10px 12px;font-size:15.5px;cursor:pointer;color:var(--ink);font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt span{font-weight:700;color:var(--muted);margin-right:6px}
+.opt:disabled{cursor:default}
+.opt.sel{border-color:var(--navy);background:#E6ECF3;font-weight:600}
+.timer{font-size:22px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.code{display:flex;gap:10px;justify-content:center;margin:6px 0 4px}
+.code input{width:180px;text-align:center;text-transform:uppercase;letter-spacing:.2em;font-size:20px;padding:10px;border:1.5px solid var(--line);border-radius:9px}
+.code .go{width:auto;margin:0;padding:10px 22px}
+.cmsg{color:var(--bad);font-size:13.5px;min-height:18px}
+.pending{background:#FFF7E6;border:1px solid #F5D48A;color:#7A5200;border-radius:12px;padding:16px 20px;margin-bottom:16px;font-size:15px}
+.finish{display:block;margin:18px auto 0;max-width:420px}
+.start{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center}
+.start h2{margin:0 0 6px;color:var(--navy)}
+.start ul{text-align:left;display:inline-block;color:var(--muted);font-size:15px;margin:10px 0 18px}
+.result{background:var(--navy);color:#fff;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.result b{color:var(--amber);font-size:26px}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.sol{display:none;margin:12px 0 0 40px;padding:10px 14px;border-radius:9px;background:#FDF6E8;font-size:14.5px}
+.sol b{color:#9A6408}
+.q.done .sol{display:block}
+.verdict{font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.end{text-align:center;color:var(--muted);margin:26px 0 8px;letter-spacing:.3em}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
+.panel{display:none}.panel.on{display:block}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">IMS JAIPUR · CRT PROGRAMME · DAY 6</div>
+  <h1>Probability &amp; Puzzles</h1>
+  <p class="sub">Permutation &amp; Combination · Probability · Matrix &amp; Scheduling Puzzles</p>
+  <p class="who hide" id="who"></p>
+  <div class="tabs hide" id="tabs">
+    <button class="tab on" data-p="ce">Exit Test<small>10 questions</small></button>
+    <button class="tab" data-p="pe">Practice Exercise<small>30 questions · homework</small></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <form class="reg" id="reg" novalidate>
+    <h2>Register to start</h2>
+    <p class="lead">Fill in your details once. The Class Exercise and Practice Exercise open right after.</p>
+    <div class="grid">
+      <div class="f"><label for="name">Full name <i>*</i></label><input id="name" autocomplete="name" required><div class="msg"></div></div>
+      <div class="f"><label for="roll">Roll / Enrollment no.</label><input id="roll"><div class="msg"></div></div>
+      <div class="f"><label for="course">Course <i>*</i></label>
+        <select id="course" required><option value="">Select</option><option>B.Tech</option><option>BCA</option><option>MCA</option><option>MBA</option><option>Other</option></select><div class="msg"></div></div>
+      <div class="f"><label for="branch">Branch / Specialisation <i>*</i></label><input id="branch" placeholder="e.g. CSE, ECE, ME" required><div class="msg"></div></div>
+      <div class="f"><label for="year">Year <i>*</i></label>
+        <select id="year" required><option value="">Select</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option></select><div class="msg"></div></div>
+      <div class="f"><label for="phone">WhatsApp number <i>*</i></label><input id="phone" type="tel" inputmode="numeric" placeholder="10-digit WhatsApp number" required><div class="msg"></div></div>
+      <div class="f" style="grid-column:1/-1"><label for="email">Email ID <i>*</i></label><input id="email" type="email" autocomplete="email" required><div class="msg"></div></div>
+    </div>
+    <button class="go" type="submit">Start the exercises</button>
+    <div class="note">Fill in correct details. Class material will be sent on WhatsApp and email.</div>
+  </form>
+  <section class="panel" id="ce"></section>
+  <section class="panel" id="pe"></section>
+</main>
+<footer>IMS Jaipur · CRT Programme · Day 6</footer>
+<script>
+/* ===== SETTINGS ===== */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwTmAlcxA7f7uamn5fHoozPTROICO1t7Xb2CM1G6vY40tFInvonCu9dWhTw3ThZF3_2/exec";          // paste your Apps Script web-app URL (ends in /exec)
+const DAY = "Day 6";
+const COLLEGE = "SKIT";
+const CODE_HASH = "7b2e6b8c72ff3e31e56d897341bfb4d974d63642a554d196bcd1ca883c94500b";  // SHA-256 of the Practice Exercise code; the server checks the code again
+/* ==================== */
+const DATA = {"ce": [{"topic": "Permutation & Combination", "q": "In how many ways can the letters of the word DELHI be arranged?", "opts": ["60", "120", "24", "720"]}, {"topic": "Permutation & Combination", "q": "In how many ways can 3 students be chosen from 9?", "opts": ["504", "27", "84", "36"]}, {"topic": "Permutation & Combination", "q": "In how many ways can 7 people sit around a round table?", "opts": ["720", "5,040", "360", "120"]}, {"topic": "Permutation & Combination", "q": "A team of 2 boys and 1 girl is chosen from 5 boys and 4 girls. In how many ways?", "opts": ["20", "84", "60", "40"]}, {"topic": "Probability", "q": "Two dice are rolled. What is the probability that the sum is 9?", "opts": ["1/9", "1/6", "1/12", "5/36"]}, {"topic": "Probability", "q": "A card is drawn from a pack of 52. What is the probability that it is a face card (J, Q, K)?", "opts": ["1/13", "4/13", "3/13", "3/52"]}, {"topic": "Probability", "q": "A bag has 6 red and 4 blue balls. Two balls are drawn at random. What is the probability that both are blue?", "opts": ["4/25", "1/3", "2/5", "2/15"]}, {"topic": "Probability", "q": "Three coins are tossed. What is the probability of getting at most one head?", "opts": ["3/8", "1/2", "1/8", "7/8"]}, {"topic": "Matrix Arrangement", "q": "Amit, Bina and Chetan each like a different drink: tea, coffee or juice. Amit likes neither tea nor juice, and Bina does not like juice. What does Chetan like?", "opts": ["Tea", "Juice", "Coffee", "Cannot be said"]}, {"topic": "Scheduling & Distribution", "q": "Five lectures P, Q, R, S and T are held one a day from Monday to Friday. R is on Wednesday, P is the day before R, T is on Friday, and Q is not on Monday. Which lecture is on Monday?", "opts": ["Q", "P", "S", "T"]}], "pe": [{"topic": "Permutation & Combination", "q": "In how many ways can the letters of the word WORD be arranged?", "opts": ["12", "16", "4", "24"], "ans": 3, "sol": "4 different letters: 4! = 24."}, {"topic": "Permutation & Combination", "q": "In how many ways can the letters of the word LETTER be arranged?", "opts": ["720", "360", "90", "180"], "ans": 3, "sol": "6!/(2! × 2!) = 720/4 = 180 (E and T each repeat)."}, {"topic": "Permutation & Combination", "q": "In how many ways can a committee of 3 be chosen from 8 people?", "opts": ["336", "24", "56", "28"], "ans": 2, "sol": "8C3 = 56."}, {"topic": "Permutation & Combination", "q": "From 4 boys and 3 girls, how many committees of 3 have exactly 2 boys?", "opts": ["12", "18", "35", "24"], "ans": 1, "sol": "4C2 × 3C1 = 6 × 3 = 18."}, {"topic": "Permutation & Combination", "q": "In how many ways can 5 people sit around a round table?", "opts": ["24", "120", "60", "12"], "ans": 0, "sol": "Circular arrangements of n people = (n − 1)! = 4! = 24."}, {"topic": "Permutation & Combination", "q": "How many 3-digit numbers with distinct digits can be formed from the digits 1 to 6?", "opts": ["216", "20", "60", "120"], "ans": 3, "sol": "6 × 5 × 4 = 120."}, {"topic": "Permutation & Combination", "q": "If 10 people shake hands with each other once, how many handshakes take place?", "opts": ["90", "100", "45", "50"], "ans": 2, "sol": "10C2 = 45."}, {"topic": "Permutation & Combination", "q": "How many diagonals does a hexagon have?", "opts": ["9", "15", "6", "12"], "ans": 0, "sol": "6C2 − 6 sides = 15 − 6 = 9."}, {"topic": "Probability", "q": "Two coins are tossed. What is the probability of getting at least one head?", "opts": ["1/2", "1/4", "2/3", "3/4"], "ans": 3, "sol": "Outcomes HH, HT, TH, TT: 3 of 4 have a head."}, {"topic": "Probability", "q": "A die is rolled. What is the probability of getting a number greater than 4?", "opts": ["1/2", "1/6", "1/3", "2/3"], "ans": 2, "sol": "5 or 6: 2 out of 6 = 1/3."}, {"topic": "Probability", "q": "Two dice are rolled. What is the probability that the sum is 7?", "opts": ["1/12", "1/6", "7/36", "5/36"], "ans": 1, "sol": "6 favourable outcomes out of 36 = 1/6."}, {"topic": "Probability", "q": "Two dice are rolled. What is the probability that the sum is 10?", "opts": ["1/12", "1/6", "5/36", "1/18"], "ans": 0, "sol": "(4,6), (5,5), (6,4): 3 out of 36 = 1/12."}, {"topic": "Probability", "q": "Two dice are rolled. What is the probability of a doublet (both show the same number)?", "opts": ["1/36", "1/12", "1/6", "1/3"], "ans": 2, "sol": "6 doublets out of 36 = 1/6."}, {"topic": "Probability", "q": "A card is drawn from a pack of 52. What is the probability that it is a king?", "opts": ["1/4", "1/52", "4/13", "1/13"], "ans": 3, "sol": "4 kings out of 52 = 1/13."}, {"topic": "Probability", "q": "A card is drawn from a pack of 52. What is the probability that it is a red card or a king?", "opts": ["15/26", "7/13", "1/2", "8/13"], "ans": 1, "sol": "26 red cards + 2 black kings = 28 out of 52 = 7/13."}, {"topic": "Probability", "q": "A bag has 5 red and 3 blue balls. Two balls are drawn at random. What is the probability that both are red?", "opts": ["25/64", "5/8", "3/14", "5/14"], "ans": 3, "sol": "5C2/8C2 = 10/28 = 5/14."}, {"topic": "Matrix Arrangement", "q": "Directions: Five friends Amit, Bhavna, Chetan, Divya and Esha are from five different cities (Delhi, Mumbai, Pune, Jaipur, Kolkata) and each likes a different colour (Red, Blue, Green, Yellow, White).\n• The person from Jaipur likes Red.\n• Amit is from Pune, and the person from Pune does not like Yellow.\n• Chetan likes White but is not from Mumbai.\n• Divya likes Blue and is not from Delhi or Mumbai.\n• The person from Mumbai likes Yellow.\n• Esha is not from Kolkata and does not like Red.\n• Bhavna is not from Delhi.\n\nQ: Who is from Jaipur?", "opts": ["Bhavna", "Esha", "Chetan", "Divya"], "ans": 0, "sol": "Red goes to Jaipur; Esha cannot like Red and the others' colours are fixed, so Bhavna is from Jaipur."}, {"topic": "Matrix Arrangement", "q": "Directions: Five friends Amit, Bhavna, Chetan, Divya and Esha are from five different cities (Delhi, Mumbai, Pune, Jaipur, Kolkata) and each likes a different colour (Red, Blue, Green, Yellow, White).\n• The person from Jaipur likes Red.\n• Amit is from Pune, and the person from Pune does not like Yellow.\n• Chetan likes White but is not from Mumbai.\n• Divya likes Blue and is not from Delhi or Mumbai.\n• The person from Mumbai likes Yellow.\n• Esha is not from Kolkata and does not like Red.\n• Bhavna is not from Delhi.\n\nQ: Which colour does Amit like?", "opts": ["Yellow", "Green", "Red", "White"], "ans": 1, "sol": "Colours fixed: Chetan White, Divya Blue, Bhavna Red, Esha Yellow, so Amit likes Green."}, {"topic": "Matrix Arrangement", "q": "Directions: Five friends Amit, Bhavna, Chetan, Divya and Esha are from five different cities (Delhi, Mumbai, Pune, Jaipur, Kolkata) and each likes a different colour (Red, Blue, Green, Yellow, White).\n• The person from Jaipur likes Red.\n• Amit is from Pune, and the person from Pune does not like Yellow.\n• Chetan likes White but is not from Mumbai.\n• Divya likes Blue and is not from Delhi or Mumbai.\n• The person from Mumbai likes Yellow.\n• Esha is not from Kolkata and does not like Red.\n• Bhavna is not from Delhi.\n\nQ: Which city is Chetan from?", "opts": ["Mumbai", "Delhi", "Kolkata", "Jaipur"], "ans": 1, "sol": "Divya takes Kolkata (not Delhi/Mumbai/Pune/Jaipur), Esha takes Mumbai, leaving Delhi for Chetan."}, {"topic": "Matrix Arrangement", "q": "Directions: Five friends Amit, Bhavna, Chetan, Divya and Esha are from five different cities (Delhi, Mumbai, Pune, Jaipur, Kolkata) and each likes a different colour (Red, Blue, Green, Yellow, White).\n• The person from Jaipur likes Red.\n• Amit is from Pune, and the person from Pune does not like Yellow.\n• Chetan likes White but is not from Mumbai.\n• Divya likes Blue and is not from Delhi or Mumbai.\n• The person from Mumbai likes Yellow.\n• Esha is not from Kolkata and does not like Red.\n• Bhavna is not from Delhi.\n\nQ: Which pair is correct?", "opts": ["Divya – Delhi – Blue", "Bhavna – Pune – Red", "Esha – Mumbai – Yellow", "Amit – Jaipur – Green"], "ans": 2, "sol": "Final: Amit–Pune–Green, Bhavna–Jaipur–Red, Chetan–Delhi–White, Divya–Kolkata–Blue, Esha–Mumbai–Yellow."}, {"topic": "Matrix Arrangement", "q": "Directions: Five friends Amit, Bhavna, Chetan, Divya and Esha are from five different cities (Delhi, Mumbai, Pune, Jaipur, Kolkata) and each likes a different colour (Red, Blue, Green, Yellow, White).\n• The person from Jaipur likes Red.\n• Amit is from Pune, and the person from Pune does not like Yellow.\n• Chetan likes White but is not from Mumbai.\n• Divya likes Blue and is not from Delhi or Mumbai.\n• The person from Mumbai likes Yellow.\n• Esha is not from Kolkata and does not like Red.\n• Bhavna is not from Delhi.\n\nQ: The person from Kolkata likes which colour?", "opts": ["Blue", "Green", "White", "Yellow"], "ans": 0, "sol": "Divya is from Kolkata and likes Blue."}, {"topic": "Matrix Arrangement", "q": "Directions: Four friends Karan, Lata, Mohit and Nisha each play a different sport (Cricket, Tennis, Chess, Football) and keep a different pet (Dog, Cat, Parrot, Fish).\n• The one who plays Chess has a Dog.\n• Karan does not play Cricket and has neither a Dog nor a Cat.\n• Nisha plays Cricket.\n• Mohit has a Cat.\n• The Tennis player has a Fish.\n• Lata does not play Football.\n\nQ: Which sport does Lata play?", "opts": ["Tennis", "Football", "Cricket", "Chess"], "ans": 3, "sol": "Mohit has a Cat, so he plays neither Chess (Dog) nor Tennis (Fish); Nisha has Cricket, so Mohit plays Football. Karan cannot have the Dog, so he plays Tennis, leaving Chess for Lata."}, {"topic": "Matrix Arrangement", "q": "Directions: Four friends Karan, Lata, Mohit and Nisha each play a different sport (Cricket, Tennis, Chess, Football) and keep a different pet (Dog, Cat, Parrot, Fish).\n• The one who plays Chess has a Dog.\n• Karan does not play Cricket and has neither a Dog nor a Cat.\n• Nisha plays Cricket.\n• Mohit has a Cat.\n• The Tennis player has a Fish.\n• Lata does not play Football.\n\nQ: Who has the Parrot?", "opts": ["Karan", "Nisha", "Lata", "Mohit"], "ans": 1, "sol": "Karan: Tennis–Fish, Lata: Chess–Dog, Mohit: Football–Cat, so Nisha has the Parrot."}, {"topic": "Scheduling & Distribution", "q": "Directions: Six lectures — Maths, Physics, Chemistry, Biology, English and History — are held one per day from Monday to Saturday.\n• Maths is held on the day after English.\n• Physics is held on Thursday.\n• Chemistry is the last lecture of the week.\n• History is held before Physics, but not on Monday.\n• Biology is not held on Tuesday.\n\nQ: Which lecture is held on Monday?", "opts": ["History", "Maths", "Biology", "English"], "ans": 3, "sol": "Order: Mon English, Tue Maths, Wed History, Thu Physics, Fri Biology, Sat Chemistry."}, {"topic": "Scheduling & Distribution", "q": "Directions: Six lectures — Maths, Physics, Chemistry, Biology, English and History — are held one per day from Monday to Saturday.\n• Maths is held on the day after English.\n• Physics is held on Thursday.\n• Chemistry is the last lecture of the week.\n• History is held before Physics, but not on Monday.\n• Biology is not held on Tuesday.\n\nQ: On which day is Biology held?", "opts": ["Monday", "Wednesday", "Tuesday", "Friday"], "ans": 3, "sol": "Only Friday is left for Biology."}, {"topic": "Scheduling & Distribution", "q": "Directions: Six lectures — Maths, Physics, Chemistry, Biology, English and History — are held one per day from Monday to Saturday.\n• Maths is held on the day after English.\n• Physics is held on Thursday.\n• Chemistry is the last lecture of the week.\n• History is held before Physics, but not on Monday.\n• Biology is not held on Tuesday.\n\nQ: How many lectures are held between Maths and Chemistry?", "opts": ["2", "3", "4", "1"], "ans": 1, "sol": "History, Physics and Biology."}, {"topic": "Scheduling & Distribution", "q": "Directions: Six lectures — Maths, Physics, Chemistry, Biology, English and History — are held one per day from Monday to Saturday.\n• Maths is held on the day after English.\n• Physics is held on Thursday.\n• Chemistry is the last lecture of the week.\n• History is held before Physics, but not on Monday.\n• Biology is not held on Tuesday.\n\nQ: Which lecture is held immediately before Physics?", "opts": ["Maths", "Biology", "History", "English"], "ans": 2, "sol": "Wednesday is History, Thursday is Physics."}, {"topic": "Scheduling & Distribution", "q": "Directions: Six lectures — Maths, Physics, Chemistry, Biology, English and History — are held one per day from Monday to Saturday.\n• Maths is held on the day after English.\n• Physics is held on Thursday.\n• Chemistry is the last lecture of the week.\n• History is held before Physics, but not on Monday.\n• Biology is not held on Tuesday.\n\nQ: If History and Biology swap days, which lecture will be held on Wednesday?", "opts": ["Biology", "History", "Physics", "Maths"], "ans": 0, "sol": "History was on Wednesday; after the swap Biology is on Wednesday."}, {"topic": "Scheduling & Distribution", "q": "Directions: Five people P, Q, R, S and T live on different floors of a 5-storey building (floor 1 is the lowest, floor 5 the top).\n• Q lives on the top floor.\n• P lives immediately below S.\n• T lives immediately above R.\n• P does not live on floor 1.\n\nQ: Who lives on floor 1?", "opts": ["P", "T", "S", "R"], "ans": 3, "sol": "Floors 1 to 5: R, T, P, S, Q."}, {"topic": "Scheduling & Distribution", "q": "Directions: Five people P, Q, R, S and T live on different floors of a 5-storey building (floor 1 is the lowest, floor 5 the top).\n• Q lives on the top floor.\n• P lives immediately below S.\n• T lives immediately above R.\n• P does not live on floor 1.\n\nQ: On which floor does P live?", "opts": ["3", "2", "4", "1"], "ans": 0, "sol": "R 1, T 2, P 3, S 4, Q 5."}]};
+const KEY = "crt_" + DAY.replace(/\s/g, "").toLowerCase() + "_v2";   // separate saved data for each day
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+let state = load();
+state.ans = state.ans || { ce: {}, pe: {} };
+state.exam = state.exam || {};
+state.outbox = state.outbox || [];
+
+/* ---------- sending: saved on the phone first, retried with random gaps ---------- */
+let flushing = false;
+function queue(payload) {
+  payload = Object.assign({ day: DAY, college: COLLEGE, sid: state.student.sid }, payload);
+  state.outbox = state.outbox.filter(x => !(payload.type === "exit" && x.payload.type === "exit"));
+  state.outbox.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), payload, tries: 0 });
+  save(); flush();
+}
+const SEND_LIMIT = 45000;   // give up on a stuck connection after 45 seconds and try again
+function post(payload) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), SEND_LIMIT);
+  return fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload), signal: c.signal }).then(r => r.json()).finally(() => clearTimeout(t));
+}
+let retryId = null;
+async function flush() {
+  if (flushing || !SCRIPT_URL || !state.outbox.length) return;
+  flushing = true; clearTimeout(retryId); retryId = null;
+  const tried = new Set(); let wait = 0;
+  for (;;) {   // exit test first; one stuck item never holds back the others
+    const left = state.outbox.filter(x => !tried.has(x.id));
+    const item = left.find(x => x.payload.type === "exit") || left[0];
+    if (!item) break;
+    tried.add(item.id);
+    try {
+      const res = await post(item.payload);
+      if (res && res.ok) { done(item, res); continue; }
+      if (res && !res.retry && !/too many/i.test(res.error || "")) { failed(item, res.error || "Not accepted"); continue; }
+      throw new Error("busy");
+    } catch (e) {
+      item.tries++; save(); showSending();
+      const w = Math.min(30, 4 * item.tries) * 1000 * (0.5 + Math.random());
+      wait = wait ? Math.min(wait, w) : w;
+    }
+  }
+  flushing = false;
+  if (state.outbox.length) retryId = setTimeout(flush, wait || 3000);
+}
+function done(item, res) {
+  state.outbox = state.outbox.filter(x => x.id !== item.id);
+  if (item.payload.type === "exit") { state.exam.result = res; state.exam.error = ""; }
+  if (item.payload.type === "score") state.sent_pe = 1;
+  save(); refresh();
+}
+function failed(item, msg) {
+  state.outbox = state.outbox.filter(x => x.id !== item.id);
+  if (item.payload.type === "score" && /code/i.test(msg)) { state.peCode = ""; state.peError = msg; }
+  if (item.payload.type === "exit") {
+    if (/not set up/i.test(msg)) state.exam = { error: msg };   // back to the start screen so they can try again
+    else state.exam.error = msg;
+  }
+  save(); refresh();
+}
+function sendNote() {
+  const it = state.outbox.find(x => x.payload.type === "exit");
+  return it && it.tries ? `<div style="margin-top:8px">The server is busy. Tried ${it.tries} time${it.tries > 1 ? "s" : ""}; trying again by itself.</div>` : "";
+}
+function showSending() { const n = document.getElementById("snote"); if (n) n.innerHTML = sendNote(); }
+window.addEventListener("online", flush);
+setInterval(() => { if (!retryId) flush(); }, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) flush(); });
+
+/* ---------- registration ---------- */
+const reg = document.getElementById("reg");
+const val = id => document.getElementById(id).value.trim();
+function setErr(id, msg) {
+  const f = document.getElementById(id).closest(".f");
+  f.classList.toggle("err", !!msg); f.querySelector(".msg").textContent = msg || "";
+  return !msg;
+}
+document.getElementById("phone").addEventListener("input", e => e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10));
+reg.addEventListener("submit", e => {
+  e.preventDefault();
+  let ok = true;
+  ok = setErr("name", val("name").length < 2 ? "Enter your full name" : "") && ok;
+  ok = setErr("course", val("course") ? "" : "Select your course") && ok;
+  ok = setErr("branch", val("branch") ? "" : "Enter your branch") && ok;
+  ok = setErr("year", val("year") ? "" : "Select your year") && ok;
+  ok = setErr("phone", /^[6-9]\d{9}$/.test(val("phone")) ? "" : "Enter a valid 10-digit mobile number") && ok;
+  ok = setErr("email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email")) ? "" : "Enter a valid email ID") && ok;
+  if (!ok) return;
+  state.student = { sid: Math.random().toString(36).slice(2, 10), name: val("name"), roll: val("roll"), course: val("course"),
+    branch: val("branch"), year: val("year"), phone: val("phone"), email: val("email") };
+  save();
+  queue(Object.assign({ type: "register" }, state.student));
+  start();
+});
+function who() { const s = state.student; return { name: s.name, phone: s.phone, email: s.email }; }
+
+/* ---------- page ---------- */
+function start() {
+  reg.classList.add("hide");
+  document.getElementById("tabs").classList.remove("hide");
+  const w = document.getElementById("who");
+  w.classList.remove("hide"); w.innerHTML = "";
+  w.append("Signed in as " + state.student.name + " · ");
+  const a = document.createElement("a"); a.textContent = "Not you?"; a.onclick = signOut; w.append(a);
+  buildExam(); buildPractice();
+  document.getElementById("ce").classList.add("on");
+  flush();
+}
+function signOut() {
+  if (state.outbox.length && !confirm("Some answers have not reached the server yet. Signing out will lose them. Continue?")) return;
+  if (!confirm("Sign out and clear this device?")) return;
+  state = { ans: { ce: {}, pe: {} }, exam: {}, outbox: [] }; save(); location.reload();
+}
+function refresh() { if (state.student) { buildExam(); if (!state.peCode) buildPractice(); else updatePracticeBar(); } }
+function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+/* ---------- exit test ---------- */
+let timerId = null;
+function order() {   // each student sees the questions in a different order
+  let seed = [...state.student.sid].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const idx = DATA.ce.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { seed = (seed * 1103515245 + 12345) >>> 0; const j = seed % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return idx;
+}
+async function sha(s) {
+  if (!(window.crypto && crypto.subtle)) return null;
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+function buildExam() {
+  const box = document.getElementById("ce");
+  clearInterval(timerId);
+  const ex = state.exam, n = DATA.ce.length;
+  if (!ex.start) {
+    box.innerHTML = `<div class="start"><h2>Exit Test</h2><div>${n} questions</div>
+      <ul><li>Answer on your own. You can change an answer until you submit.</li><li>Tap Submit when you are done.</li>
+      <li>Your score and the solutions appear after you submit.</li></ul><br>
+      <button class="go" style="max-width:320px">Start the test</button><div class="cmsg">${esc(ex.error || "")}</div></div>`;
+    box.querySelector(".go").onclick = () => { state.exam = { start: Date.now() }; state.ans.ce = {}; save(); buildExam(); };
+    return;
+  }
+  const res = ex.result, ord = order();
+  let top = "";
+  if (res) {
+    const note = res.status === "Repeat" ? " (repeat attempt: your first attempt is the one that counts)" : res.status === "Late" ? " (submitted after the test closed)" : "";
+    top = `<div class="result">Your score: <b>${res.score}</b> / ${res.total} &nbsp;·&nbsp; ${res.attempted} attempted${note}<div class="sent" style="color:#9EE6C4;margin-top:4px">Score recorded ✓</div>${res.key ? "" : `<div style="margin-top:10px;font-size:15px">Solutions open after the test closes${res.opensAt ? " (" + esc(res.opensAt) + ")" : ""}.</div><button class="btn solbtn" style="margin-top:8px">Show solutions</button><div class="smsg" style="font-size:14px;margin-top:6px;color:#FFD9A0"></div>`}</div>`;
+  } else if (ex.done) {
+    top = ex.error ? `<div class="pending">Your answers were not accepted: ${esc(ex.error)}</div>`
+      : `<div class="pending"><b>Answers saved on this phone.</b> Sending them to your faculty… Keep this page open; your score and solutions will appear here. ${SCRIPT_URL ? "" : "(No server link set on this page.)"}<div id="snote">${sendNote()}</div></div>`;
+  } else {
+    top = `<div class="bar"><div class="score"><span class="att">0</span> / ${n} answered</div><div class="prog"><i></i></div><button class="btn send">Submit test</button></div>`;
+  }
+  box.innerHTML = top;
+  const sb = box.querySelector(".solbtn");
+  if (sb) sb.onclick = async () => {
+    const m = box.querySelector(".smsg"); sb.disabled = true; m.textContent = "Checking…";
+    try {
+      const r = await post({ type: "solutions", day: DAY, college: COLLEGE, sid: state.student.sid });
+      if (r.ok) { Object.assign(state.exam.result, { key: r.key, solutions: r.solutions }); save(); buildExam(); return; }
+      m.textContent = r.error || "Not open yet.";
+    } catch (e) { m.textContent = "No connection. Try again in a moment."; }
+    sb.disabled = false;
+  };
+  ord.forEach((qi, pos) => {
+    const q = DATA.ce[qi], d = document.createElement("div");
+    d.className = "q" + (res ? " done" : "");
+    d.innerHTML = `<div class="qh"><span class="n">${pos + 1}.</span><span class="chip">${q.topic}</span></div>
+      <p class="qt"></p><div class="opts">${q.opts.map((o, k) => `<button class="opt" data-k="${k}"><span>(${"abcd"[k]})</span></button>`).join("")}</div>
+      <div class="sol"><span class="verdict"></span> <b>Solution:</b> <span class="st"></span></div>`;
+    d.querySelector(".qt").textContent = q.q;
+    const bs = d.querySelectorAll(".opt");
+    bs.forEach((b, k) => b.append(q.opts[k]));
+    const mine = state.ans.ce[qi];
+    if (res && res.key) {
+      const right = "abcd".indexOf(res.key[qi]);
+      bs.forEach(b => b.disabled = true);
+      if (right >= 0) bs[right].classList.add("right");
+      const v = d.querySelector(".verdict");
+      if (mine === right) { v.textContent = "Correct."; v.className = "verdict ok"; }
+      else { if (mine !== undefined) bs[mine].classList.add("wrong"); v.textContent = (mine === undefined ? "Not attempted. " : "Not quite. ") + "Answer: (" + res.key[qi] + ")."; v.className = "verdict no"; }
+      d.querySelector(".st").textContent = res.solutions[qi] || "";
+    } else if (res || ex.done) {
+      bs.forEach(b => b.disabled = true);
+      if (mine !== undefined) bs[mine].classList.add("sel");
+    } else {
+      if (mine !== undefined) bs[mine].classList.add("sel");
+      bs.forEach((b, k) => b.onclick = () => {
+        if (state.exam.done) return;
+        bs.forEach(x => x.classList.remove("sel")); b.classList.add("sel");
+        state.ans.ce[qi] = k; save(); examProgress();
+      });
+    }
+    box.appendChild(d);
+  });
+  if (!ex.done) {
+    box.insertAdjacentHTML("beforeend", '<button class="go finish">I’m done — submit now</button>');
+    const ask = () => {
+      const c = Object.keys(state.ans.ce).length;
+      if (confirm(c < n ? `You have answered ${c} of ${n}. Submit the test now?` : "Submit the test now?")) finishExam(false);
+    };
+    box.querySelector(".send").onclick = ask; box.querySelector(".finish").onclick = ask;
+    examProgress();
+  }
+  box.insertAdjacentHTML("beforeend", '<div class="end">× × ×</div>');
+}
+function examProgress() {
+  const box = document.getElementById("ce"), c = Object.keys(state.ans.ce).length;
+  box.querySelector(".att").textContent = c;
+  box.querySelector(".prog i").style.width = (100 * c / DATA.ce.length) + "%";
+}
+function finishExam(timeUp) {
+  if (state.exam.done) return;
+  clearInterval(timerId);
+  state.exam.done = true; state.exam.error = "";
+  state.exam.secs = Math.floor((Date.now() - state.exam.start) / 1000);
+  const answers = DATA.ce.map((q, i) => i in state.ans.ce ? "abcd"[state.ans.ce[i]] : "-").join("");
+  save(); buildExam(); window.scrollTo(0, 0);
+  const payload = Object.assign({ type: "exit", answers, seconds: state.exam.secs }, who());
+  // when time runs out the whole class submits together, so phones spread their sends over ~40 seconds
+  if (timeUp) setTimeout(() => queue(payload), Math.random() * 40000); else queue(payload);
+}
+
+/* ---------- practice exercise (self-checked homework) ---------- */
+function buildPractice() {
+  const id = "pe", box = document.getElementById(id), qs = DATA.pe;
+  if (!state.peCode) {   // practice opens only with the code given in class
+    box.innerHTML = `<div class="start"><h2>Practice Exercise</h2><div>${qs.length} questions \u00b7 homework</div>
+      <ul><li>Enter the code your faculty gives at the end of the class.</li><li>Each answer locks when you tap it, and the solution opens.</li></ul>
+      <div class="code"><input id="pcode" maxlength="12" placeholder="CODE" autocomplete="off"><button class="go">Open</button></div><div class="cmsg">${esc(state.peError || "")}</div></div>`;
+    const go = async () => {
+      const code = box.querySelector("#pcode").value.trim().toUpperCase();
+      if (!code) return;
+      const h = await sha(code);
+      if (h && h !== CODE_HASH) { box.querySelector(".cmsg").textContent = "That code is not right. Check with your faculty."; return; }
+      state.peCode = code; state.peError = ""; save(); buildPractice();
+    };
+    box.querySelector(".go").onclick = go;
+    box.querySelector("#pcode").onkeydown = e => { if (e.key === "Enter") go(); };
+    return;
+  }
+  box.innerHTML = `<div class="bar"><div class="score">Score <b class="sc">0</b> / ${qs.length} &nbsp;·&nbsp; <span class="att">0</span> attempted</div><div class="prog"><i></i></div><span class="sent"></span><button class="btn send">Submit score</button><button class="btn reset">Reset</button></div><div class="intro">Homework. Work in your notebook, then tap your answer. Your choice locks and the solution opens. Tap “Submit score” when you finish.</div>`;
+  qs.forEach((q, i) => {
+    const d = document.createElement("div");
+    d.className = "q";
+    d.innerHTML = `<div class="qh"><span class="n">${i + 1}.</span><span class="chip">${q.topic}</span></div>
+      <p class="qt"></p><div class="opts">${q.opts.map((o, k) => `<button class="opt" data-k="${k}"><span>(${"abcd"[k]})</span></button>`).join("")}</div>
+      <div class="sol"><span class="verdict"></span> <b>Solution:</b> <span class="st"></span></div>`;
+    d.querySelector(".qt").textContent = q.q;
+    d.querySelectorAll(".opt").forEach((b, k) => b.append(q.opts[k]));
+    d.querySelector(".st").textContent = q.sol;
+    d.querySelectorAll(".opt").forEach(b => b.onclick = () => pAnswer(i, +b.dataset.k, true));
+    box.appendChild(d);
+  });
+  box.insertAdjacentHTML("beforeend", '<div class="end">× × ×</div>');
+  box.querySelector(".reset").onclick = () => { if (confirm("Clear all your answers in this exercise?")) { state.ans.pe = {}; delete state.sent_pe; save(); buildPractice(); } };
+  box.querySelector(".send").onclick = () => submitPractice(false);
+  Object.keys(state.ans.pe).forEach(i => pAnswer(+i, state.ans.pe[i], false));
+  updatePracticeBar();
+}
+function pTally() { const a = state.ans.pe, qs = DATA.pe, k = Object.keys(a); return { done: k.length, ok: k.filter(i => a[i] === qs[i].ans).length, total: qs.length }; }
+function pAnswer(i, k, fresh) {
+  const d = document.querySelectorAll("#pe .q")[i], q = DATA.pe[i];
+  if (!d || d.classList.contains("done")) return;
+  d.classList.add("done");
+  const bs = d.querySelectorAll(".opt");
+  bs.forEach(b => b.disabled = true); bs[q.ans].classList.add("right");
+  const v = d.querySelector(".verdict");
+  if (k === q.ans) { v.textContent = "Correct."; v.className = "verdict ok"; }
+  else { bs[k].classList.add("wrong"); v.textContent = "Not quite. Answer: (" + "abcd"[q.ans] + ")."; v.className = "verdict no"; }
+  if (fresh) { state.ans.pe[i] = k; delete state.sent_pe; save(); }
+  updatePracticeBar();
+  if (fresh && pTally().done === DATA.pe.length) submitPractice(true);
+}
+function updatePracticeBar() {
+  const box = document.getElementById("pe"); if (!box.querySelector(".sc")) return;
+  const t = pTally();
+  box.querySelector(".sc").textContent = t.ok; box.querySelector(".att").textContent = t.done;
+  box.querySelector(".prog i").style.width = (100 * t.done / t.total) + "%";
+  const pending = state.outbox.some(x => x.payload.type === "score");
+  box.querySelector(".sent").textContent = state.sent_pe ? "Score sent ✓" : pending ? "Sending…" : "";
+  const sb = box.querySelector(".send"); sb.disabled = !!state.sent_pe || pending;
+  sb.textContent = state.sent_pe ? "Submitted ✓" : pending ? "Sending…" : "Submit score"; sb.style.opacity = sb.disabled ? ".55" : "";
+}
+function submitPractice(auto) {
+  if (state.sent_pe || state.outbox.some(x => x.payload.type === "score")) return;   // already sent or on its way
+  const t = pTally();
+  if (!auto && t.done < t.total && !confirm(`You have answered ${t.done} of ${t.total}. Submit this score now?`)) return;
+  const answers = DATA.pe.map((q, i) => i in state.ans.pe ? "abcd"[state.ans.pe[i]] : "-").join("");
+  state.outbox = state.outbox.filter(x => x.payload.type !== "score");
+  queue(Object.assign({ type: "score", code: state.peCode, exercise: "Practice Exercise", score: t.ok, attempted: t.done, total: t.total, answers }, who()));
+  updatePracticeBar();
+}
+
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab,.panel").forEach(e => e.classList.remove("on"));
+  t.classList.add("on"); document.getElementById(t.dataset.p).classList.add("on");
+  window.scrollTo(0, 0);
+});
+if (state.student) start();
+</script>
+</body>
+</html>
